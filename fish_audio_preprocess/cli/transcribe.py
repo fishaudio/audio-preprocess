@@ -32,7 +32,7 @@ def replace_lastest(string, old, new):
 )
 @click.option(
     "--model-size",
-    # whisper 默认 medium, funasr 默认 paraformer-zh
+    # whisper 默认 medium, funasr 默认 iic/SenseVoiceSmall
     help="asr model size(default medium for whisper, iic/SenseVoiceSmall for funasr)",
     default="medium",
     show_default=True,
@@ -81,14 +81,14 @@ def transcribe(
         if ctx.get_parameter_source(key) == click.core.ParameterSource.COMMANDLINE
     }
 
-    # 如果是 funasr 且没有提供 model_size, 则默认为 paraformer-zh
+    # 如果是 funasr 且没有提供 model_size, 则默认为 iic/SenseVoiceSmall
     if model_type == "funasr" and "model_size" not in provided_options:
         logger.info("Using iic/SenseVoiceSmall model for funasr as default")
         model_size = "iic/SenseVoiceSmall"
 
     if not torch.cuda.is_available():
         logger.warning(
-            "CUDA is not available, using CPU. This will be slow and even this script can not work. "
+            "CUDA is not available, using CPU. This will be slow, and this script may not even work. "
             "To speed up, use a GPU enabled machine or install torch with cuda builtin."
         )
     logger.info(f"Using {num_workers} workers for processing")
