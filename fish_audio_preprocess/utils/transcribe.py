@@ -30,7 +30,7 @@ def batch_transcribe(
         if lang == "jp":
             lang = "ja"
             logger.info(
-                f"Language {lang} is not supported by whisper, using ja(japenese) instead"
+                "Language jp is not supported by whisper, using ja (Japanese) instead"
             )
 
         logger.info(f"Loading {model_size} model for {lang} transcription")

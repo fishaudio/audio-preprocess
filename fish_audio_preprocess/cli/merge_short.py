@@ -22,7 +22,7 @@ from fish_audio_preprocess.utils.slice_audio_v2 import merge_short_chunks
     type=int,
 )
 def merge_short(input_dir: str, output_dir: str, recursive: bool, max_duration: int):
-    """Merge short audio chunks into longer ones. Caution: This tool will scramble the filenames and this tool need files has same sample rate."""
+    """Merge short audio chunks into longer ones. Caution: This tool will scramble the filenames, and all files must have the same sample rate."""
 
     input_dir, output_dir = Path(input_dir), Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

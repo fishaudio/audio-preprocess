@@ -169,7 +169,7 @@ def slice_audio(
 )
 @click.option(
     "--min-silence-duration",
-    help="Minimum duration of each slice",
+    help="Minimum duration of silence",
     default=0.3,
     show_default=True,
     type=float,
@@ -190,7 +190,7 @@ def slice_audio(
 )
 @click.option(
     "--max-silence-kept",
-    help="Maximum duration of each slice",
+    help="Maximum duration of silence to be kept",
     default=0.5,
     show_default=True,
     type=float,
